@@ -1,0 +1,41 @@
+.site {
+  --accent: #4fb3b6;
+  --accent-light: #7fdcdf;
+  --page: #0d4a52;
+  --page-end: #3d1f7a;
+  background: linear-gradient(160deg, var(--page), var(--page-end));
+  transition: --accent 0.9s ease, --accent-light 0.9s ease, --page 0.9s ease, --page-end 0.9s ease;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+.site.has-player {
+  padding-bottom: 104px;
+}
+
+.wrap {
+  width: min(1280px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.sleeve-title {
+  display: grid;
+  height: 100%;
+  padding: 10%;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 3.8rem;
+  font-weight: 700;
+  line-height: 0.85;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  .site.has-player {
+    padding-bottom: 140px;
+  }
+}

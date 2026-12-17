@@ -1,0 +1,52 @@
+@import '@fontsource/karantina/400.css';
+@import '@fontsource/karantina/700.css';
+@import '@fontsource-variable/assistant';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --display: 'Karantina', Impact, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-family: 'Assistant Variable', 'Segoe UI', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color-scheme: dark;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,126 @@
+/* חלון מילים ותווים */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(2 8 9 / 80%);
+}
+
+.song-dialog {
+  display: flex;
+  overflow: hidden;
+  width: min(640px, 100%);
+  max-height: min(820px, 100dvh - 40px);
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 28px 14px;
+}
+
+.dialog-header h2,
+.dialog-header p {
+  margin: 0;
+}
+
+.dialog-header p {
+  color: var(--muted);
+}
+
+.dialog-header h2 {
+  font-family: var(--display);
+  font-size: 3.2rem;
+  line-height: 0.95;
+}
+
+.round-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.round-button:hover {
+  color: var(--ink);
+  background: var(--accent);
+}
+
+.detail-tabs {
+  display: flex;
+  gap: 28px;
+  padding-inline: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-tabs button {
+  padding: 12px 2px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  background: none;
+  font-weight: 700;
+}
+
+.detail-tabs button[aria-selected='true'] {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.detail-content {
+  overflow-y: auto;
+  padding: 28px;
+}
+
+.detail-content:focus-visible {
+  outline-offset: -4px;
+}
+
+.lyrics-text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.detail-empty {
+  display: grid;
+  justify-items: center;
+  padding-block: 44px;
+  color: var(--muted);
+}
+
+.detail-empty .icon {
+  color: var(--accent);
+  font-size: 2.6rem;
+}
+
+.sheet-music a {
+  color: var(--accent-light);
+  font-weight: 700;
+}
+
+.sheet-music iframe,
+.sheet-music img {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  border: 0;
+  background: #fff;
+}
+
+.sheet-music iframe {
+  height: 60vh;
+}

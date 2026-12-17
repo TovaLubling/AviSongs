@@ -1,0 +1,32 @@
+/* קונפטי במצב הופעה */
+.burst {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.burst i {
+  position: absolute;
+  top: -8%;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  background: var(--color);
+  animation: fall var(--time) linear var(--delay) infinite both;
+}
+
+.burst i:nth-child(odd) {
+  border-radius: 50%;
+}
+
+@keyframes fall {
+  to { transform: translate(var(--sway), 118vh) rotate(var(--turn)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burst {
+    display: none;
+  }
+}

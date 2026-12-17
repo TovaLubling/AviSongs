@@ -1,0 +1,23 @@
+.empty-library {
+  display: grid;
+  justify-items: center;
+  padding: 64px 20px;
+  border-radius: 8px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.empty-library > .icon {
+  color: var(--accent);
+  font-size: 2.4rem;
+}
+
+.empty-library h3 {
+  margin: 14px 0 4px;
+  font-size: 1.4rem;
+}
+
+.empty-library p {
+  margin: 0 0 22px;
+  color: var(--muted);
+}

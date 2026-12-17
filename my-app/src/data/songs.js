@@ -1,0 +1,40 @@
+import trampLyrics from './lyrics/tramp.js'
+import { findAudio, findCover, findSheet, findVideo } from './songFiles.js'
+
+// להוספת שיר: שמים את הקובץ בתיקייה songs ומוסיפים כאן שורה.
+// color הוא אחד הצבעים שב-styles/colors.css, ו-alias הוא שם נוסף לחיפוש.
+const songList = [
+  { id: 'no-shtus', title: 'אברהם פריד - בלי שטות', alias: 'No Shtus', file: 'noShtus.mp3', color: 'peach', videoName: 'No-Shtus-_-Avraham-Fried' },
+  { id: 'tramp', title: 'שמחה פרידמן ושי וינר - ילד טרמפולינה', alias: 'Tramp Trampoline', file: 'tramp.mp3', color: 'blue', videoName: 'Simche Friedman and Shai Weiner - Trampoline kid', lyrics: trampLyrics },
+  { id: 'army', title: 'ילדי TYH - הצבא של השם', alias: "Hashem's Army TYH Boys", file: 'army.mp3', color: 'mint' },
+  { id: 'ata-kell', title: 'מקהלת מיאמי - אתה קל', alias: 'Ata Kell Atoh Kail', file: 'ataKell.mp3', color: 'lilac' },
+  { id: 'look-at-the-sky', title: 'שמוליק סוכות - תסתכל לשמים', alias: 'Look at the Sky', file: 'lookAtTheSky.mp3', color: 'lemon' },
+  { id: 'ein-li-milvadecha', title: 'ישי ריבו - אין לי מלבדך', file: 'ישי ריבו - אין לי מלבדך.mp3', color: 'rose' },
+  { id: 'lo-lefached', title: 'לא לפחד', file: 'לא לפחד.mp3', color: 'aqua' },
+  { id: 'medaleg-al-heharim', title: "לוי פלקוביץ' & שמחה אברמצ'יק - מדלג על ההרים", file: "לוי פלקוביץ' & שמחה אברמצ'יק - מדלג על ההרים.mp3", color: 'lime' },
+  { id: 'lech-lech', title: 'לך לך', file: 'לך לך.mp3', color: 'violet' },
+  { id: 'nekuda-tova', title: 'דניאל אלישע ושוקי סלומון - נקודה טובה', file: 'nekuda-tova.mp3', color: 'peach' },
+  { id: 'yishtabach-hamelech', title: 'אבי אילסון - ישתבח המלך', file: 'yishtabach-hamelech.mp3', color: 'blue' },
+  { id: 'beat-yehudi', title: 'פיני איינהורן ויוחנן אורי - מחרוזת ביט יהודי', file: 'beat-yehudi.mp3', color: 'mint' },
+  { id: 'choshev-al-yerushalayim', title: 'נפתלי קמפה - חושב על ירושלים', file: 'choshev-al-yerushalayim.mp3', color: 'lilac' },
+  { id: 'ma-enosh', title: 'משה מנדלוביץ ונפתלי קמפה - מה אנוש', file: 'ma-enosh.mp3', color: 'lemon' },
+  { id: 'baal-habira', title: 'נפתלי קמפה - בעל הבירה', file: 'baal-habira.mp3', color: 'rose' },
+  { id: 'lichsheyafutzu', title: 'נפתלי קמפה - לכשיפוצו', file: 'lichsheyafutzu.mp3', color: 'aqua' },
+  { id: 'invei-hagefen', title: 'מוישי פרסברגר ויוחנן אורי - ענבי הגפן', alias: 'Invei Hagefen', file: 'invei-hagefen.mp3', color: 'lime' },
+  { id: 'feel-the-ohr', title: 'ילדי TYH - להרגיש את האור', alias: 'Feel The Ohr TYH Boys', file: 'feel-the-ohr.mp3', color: 'violet' },
+  { id: 'chanukah-days', title: 'ילדי TYH ואפיקו.מן - ימי חנוכה', alias: 'Chanukah Days TYH Boys', file: 'chanukah-days.mp3', color: 'peach' },
+  { id: 'billionaire', title: 'ילדי TYH - מיליארדר', alias: 'Billionaire TYH Boys', file: 'billionaire.mp3', color: 'blue' },
+  { id: 'finish-line', title: 'ילדי TYH - קו הסיום', alias: 'Finish Line TYH Boys', file: 'finish-line.mp3', color: 'mint' },
+  { id: 'jungle', title: "מנדי וורטש וילדי TYH - ג'ונגל", alias: 'Jungle TYH Boys', file: 'jungle.mp3', color: 'lilac' },
+  { id: 'stars', title: 'ילדי TYH - כוכבים', alias: 'Stars Little Bardichevers TYH Boys', file: 'stars.mp3', color: 'lemon' },
+]
+
+const songs = songList.map((song) => ({
+  ...song,
+  audio: findAudio(song.file),
+  cover: findCover(song.id),
+  video: findVideo(song.id) ?? findVideo(song.videoName),
+  sheet: findSheet(song.id),
+}))
+
+export default songs

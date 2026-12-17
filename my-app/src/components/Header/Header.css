@@ -1,0 +1,56 @@
+/* כותרת עליונה */
+.site-header {
+  background: var(--bg);
+}
+
+.site-header .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 24px;
+  align-items: center;
+  padding-block: 34px 30px;
+}
+
+.site-header .brand {
+  grid-column: 1;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 5.6rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 2.7rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand img {
+  display: block;
+  width: min(460px, 80vw);
+  height: auto;
+  transform: scale(calc(1 + var(--bass, 0) * 0.07));
+}
+
+@media (max-width: 640px) {
+  .site-header .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 16px;
+  }
+
+  .site-header .brand {
+    grid-column: 1;
+  }
+
+  .brand img {
+    width: 76vw;
+  }
+}

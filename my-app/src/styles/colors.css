@@ -1,0 +1,53 @@
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #4fb3b6;
+}
+
+@property --page {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0d4a52;
+}
+
+@property --page-end {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #3d1f7a;
+}
+
+@property --accent-light {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #7fdcdf;
+}
+
+:root {
+  --bg: #091315;
+  --panel: #122225;
+  --line: #254046;
+  --text: #eef6f6;
+  --muted: #a3babd;
+  --accent: #4fb3b6;
+  --accent-light: #7fdcdf;
+  --ink: #061012;
+}
+
+/* צבע הכרטיס של כל שיר */
+.peach { --tile: #ff8a5c; }
+
+.blue { --tile: #4cc3ff; }
+
+.mint { --tile: #3fe0a0; }
+
+.lilac { --tile: #c795ff; }
+
+.lemon { --tile: #ffd22e; }
+
+.rose { --tile: #ff8ac6; }
+
+.aqua { --tile: #3de3e0; }
+
+.lime { --tile: #b6ee3a; }
+
+.violet { --tile: #a9aeff; }
