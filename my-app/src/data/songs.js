@@ -27,6 +27,22 @@ const songList = [
   { id: 'finish-line', title: 'ילדי TYH - קו הסיום', alias: 'Finish Line TYH Boys', file: 'finish-line.mp3', color: 'mint' },
   { id: 'jungle', title: "מנדי וורטש וילדי TYH - ג'ונגל", alias: 'Jungle TYH Boys', file: 'jungle.mp3', color: 'lilac' },
   { id: 'stars', title: 'ילדי TYH - כוכבים', alias: 'Stars Little Bardichevers TYH Boys', file: 'stars.mp3', color: 'lemon' },
+  { id: 'shechina-beineihem', title: 'איציק דדיה ובערי וובער - שכינה ביניהם', file: 'shechina-beineihem.mp3', color: 'peach' },
+  { id: 'mechuvan-gavoah', title: 'יונתן שינפלד - מכוון גבוה', file: 'mechuvan-gavoah.mp3', color: 'blue' },
+  { id: 'vetehi-simcha', title: 'אבי לרנר - ותהי שמחה', file: 'vetehi-simcha.mp3', color: 'mint' },
+  { id: 'vehaarev-na', title: 'ברוך לוין ובני פרידמן - והערב נא', file: 'vehaarev-na.mp3', color: 'lilac' },
+  { id: 'anachnu-echad', title: 'ברוך לוין - אנחנו אחד', alias: 'We Are One', file: 'anachnu-echad.mp3', color: 'lemon' },
+  { id: 'taane-li', title: "ישראל ג'רופי - תענה לי", file: 'taane-li.mp3', color: 'rose' },
+  { id: 'yom-hadin', title: 'נמואל הרוש ומוטי ויזל - יום הדין', file: 'yom-hadin.mp3', color: 'aqua' },
+  { id: 'yossele-kamtzan', title: "שלום למר - יוסל'ה קמצן קדוש", file: 'yossele-kamtzan.mp3', color: 'lime' },
+  { id: 'abba-tov', title: 'שמוליק סוכות - אבא טוב', file: 'abba-tov.mp3', color: 'violet' },
+  { id: 'hitoreri', title: 'שמוליק סוכות - התעוררי', file: 'hitoreri.mp3', color: 'peach' },
+  { id: 'shebeshiflenu', title: 'שמחה פרידמן ושרולי ברונכר - שבשפלנו', file: 'shebeshiflenu.mp3', color: 'blue' },
+  { id: 'shuvu-elai', title: 'שרולי ברונכר ואברומי ויינברג - שובו אליי', file: 'shuvu-elai.mp3', color: 'mint' },
+  { id: 'yerushalayim-sheli', title: 'שרולי ברונכר ודוד בן ארזה - ירושלים שלי', file: 'yerushalayim-sheli.mp3', color: 'lilac' },
+  { id: 'sameach', title: 'שמחה ליינר - שמח', file: 'sameach.mp3', color: 'lemon' },
+  { id: 'baze-habayit', title: 'נמואל ויידל - בזה הבית', file: 'baze-habayit.mp3', color: 'rose' },
+  { id: 'hallelu', title: 'אורי דוידי - הללו', file: 'hallelu.mp3', color: 'aqua' },
 ]
 
 const songs = songList.map((song) => ({
