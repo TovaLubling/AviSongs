@@ -43,6 +43,13 @@ const songList = [
   { id: 'sameach', title: 'שמחה ליינר - שמח', file: 'sameach.mp3', color: 'lemon' },
   { id: 'baze-habayit', title: 'נמואל ויידל - בזה הבית', file: 'baze-habayit.mp3', color: 'rose' },
   { id: 'hallelu', title: 'אורי דוידי - הללו', file: 'hallelu.mp3', color: 'aqua' },
+  { id: 'hachupah', title: 'שמוליק סוכות ואהרלה נחשוני - החופה', file: 'hachupah.mp3', color: 'lilac' },
+  { id: 'hakadosh-baruch-hu-iti', title: 'שמוליק סוכות - הקב"ה איתי', file: 'hakadosh-baruch-hu-iti.mp3', color: 'lemon' },
+  { id: 'slichot', title: 'שמוליק סוכות - סליחות', file: 'slichot.mp3', color: 'rose' },
+  { id: 'am-yafe', title: 'שמוליק סוכות - עם יפה', file: 'am-yafe.mp3', color: 'aqua' },
+  { id: 'reb-aharon-hagadol', title: "שמוליק סוכות - ר' אהרן הגדול", file: 'reb-aharon-hagadol.mp3', color: 'lime' },
+  { id: 'kumzitz', title: 'שמוליק סוכות - קומזיץ', file: 'kumzitz.mp3', color: 'violet' },
+  { id: 'chupah', title: 'שמוליק סוכות - חופה', file: 'chupah.mp3', color: 'peach' },
 ]
 
 const songs = songList.map((song) => ({
