@@ -3,6 +3,7 @@ import splitTitle from '../utils/splitTitle.js'
 // זמרים ששייכים לקבוצה בשם אחר.
 const GROUP_NAMES = {
   'ילדי TYH': 'תנקיו השם',
+  'TYH Nation': 'תנקיו השם',
   'מנדי וורטש': 'תנקיו השם',
 }
 const OTHERS = 'עוד זמרים'

@@ -40,7 +40,7 @@ export default function SongCard({ song, hidden, playing, favorite, audioEvents,
         </div>
       </div>
       <audio
-        preload="metadata"
+        preload="none"
         src={song.audio}
         ref={(element) => { audioEvents.register(song, element) }}
         onPlay={() => audioEvents.play(song)}
