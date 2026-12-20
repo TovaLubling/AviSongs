@@ -11,6 +11,7 @@ export default function Library({ songs, filter, playingSong, playbackError, aud
     <section className="library wrap" aria-labelledby="songs-title">
       <div className="library-head">
         <h2 id="songs-title">כל השירים</h2>
+        <p>לחצו על הסמל שבשיר כדי לראות את הסרט שלו.</p>
       </div>
 
       {playbackError && <p className="playback-error" role="alert">{playbackError}</p>}

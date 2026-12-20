@@ -37,8 +37,9 @@ export default function SongDetails({ song, section, playing, audioRefs, onToggl
           <button type="button" role="tab" aria-selected={section === 'lyrics'} onClick={() => onChangeSection('lyrics')}>
             מילים
           </button>
-          <button type="button" role="tab" aria-label="סרט" aria-selected={section === 'movie'} onClick={() => onChangeSection('movie')}>
+          <button type="button" role="tab" aria-selected={section === 'movie'} onClick={() => onChangeSection('movie')}>
             <img src={yochananUriLogo} alt="" width="460" height="434" />
+            סרט
           </button>
           <button type="button" role="tab" aria-selected={section === 'sheet'} onClick={() => onChangeSection('sheet')}>
             תווים

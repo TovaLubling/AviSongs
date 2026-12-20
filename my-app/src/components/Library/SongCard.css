@@ -99,10 +99,10 @@
 
 .card-actions .logo-button {
   display: grid;
-  width: 38px;
-  height: 38px;
+  min-width: 44px;
   padding: 0;
-  place-items: center;
+  justify-items: center;
+  line-height: 1.2;
 }
 
 .logo-button:hover img {

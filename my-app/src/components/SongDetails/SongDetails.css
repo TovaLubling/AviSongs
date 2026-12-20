@@ -75,6 +75,12 @@
   font-weight: 700;
 }
 
+.detail-tabs button:has(img) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .detail-tabs img {
   display: block;
   width: 26px;

@@ -32,6 +32,7 @@ export default function SongCard({ song, hidden, playing, audioRefs, audioEvents
           <button type="button" onClick={() => onOpenDetails(song, 'lyrics')}>מילים</button>
           <button className="logo-button" type="button" onClick={() => onOpenDetails(song, 'movie')} aria-label={`סרט: ${song.title}`}>
             <img src={yochananUriLogo} alt="" width="460" height="434" />
+            סרט
           </button>
           <button type="button" onClick={() => onOpenDetails(song, 'sheet')}>תווים</button>
         </div>
