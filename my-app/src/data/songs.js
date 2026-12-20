@@ -1,10 +1,12 @@
 import trampLyrics from './lyrics/tramp.js'
 import mixSongs from './mixSongs.js'
+import separateColors from './separateColors.js'
 import { findAudio, findCover, findSheet, findVideo } from './songFiles.js'
 
 // להוספת שיר: שמים את הקובץ בתיקייה songs ומוסיפים כאן שורה.
 // סדר השירים באתר נקבע בקובץ mixSongs.js.
 // color הוא אחד הצבעים שב-styles/colors.css, ו-alias הוא שם נוסף לחיפוש.
+// אם לשיר שכן יש אותו צבע, הצבע מוחלף לבד (ראו separateColors.js).
 const songList = [
   { id: 'no-shtus', title: 'אברהם פריד - בלי שטות', alias: 'No Shtus', file: 'noShtus.mp3', color: 'peach', videoName: 'No-Shtus-_-Avraham-Fried' },
   { id: 'tramp', singer: 'שמחה פרידמן', title: 'שמחה פרידמן ושי וינר - ילד טרמפולינה', alias: 'Tramp Trampoline', file: 'tramp.mp3', color: 'blue', videoName: 'Simche Friedman and Shai Weiner - Trampoline kid', lyrics: trampLyrics },
@@ -94,12 +96,12 @@ const songList = [
   { id: 'yedid-nefesh', title: 'ביני לנדאו - ידיד נפש', file: 'yedid-nefesh.mp3', color: 'lilac' },
 ]
 
-const songs = mixSongs(songList.map((song) => ({
+const songs = separateColors(mixSongs(songList.map((song) => ({
   ...song,
   audio: findAudio(song.file),
   cover: findCover(song.id),
   video: findVideo(song.id) ?? findVideo(song.videoName),
   sheet: findSheet(song.id),
-})))
+}))))
 
 export default songs
