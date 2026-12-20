@@ -122,3 +122,55 @@
     font-size: 1.2rem;
   }
 }
+
+/* מצב הופעה בזמן ניגון: הסרט ממלא את המסך, ומעליו שורה עם השם והכפתורים. */
+.hero.concert:has(.hero-video) {
+  height: 100dvh;
+  min-height: 0;
+}
+
+.hero.concert .wrap:has(.hero-video) {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 16px 24px 110px;
+}
+
+.hero.concert:fullscreen .wrap:has(.hero-video) {
+  padding-bottom: 24px;
+}
+
+.hero.concert .wrap:has(.hero-video) > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.hero.concert .wrap:has(.hero-video) h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.hero.concert .wrap:has(.hero-video) .hero-artist {
+  margin: 0;
+}
+
+.hero.concert .wrap:has(.hero-video) .hero-status {
+  display: none;
+}
+
+.hero.concert .wrap:has(.hero-video) .hero-buttons {
+  margin-inline-start: auto;
+}
+
+.hero.concert .hero-video {
+  min-height: 0;
+  flex: 1;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
