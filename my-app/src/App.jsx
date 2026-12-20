@@ -5,7 +5,7 @@ import Hero from './components/Hero/Hero.jsx'
 import Library from './components/Library/Library.jsx'
 import PlayerBar from './components/PlayerBar/PlayerBar.jsx'
 import SongDetails from './components/SongDetails/SongDetails.jsx'
-import songs, { songGroups } from './data/songs.js'
+import songs from './data/songs.js'
 import useCoverColors from './hooks/useCoverColors.js'
 import useFavorites from './hooks/useFavorites.js'
 import usePlayer from './hooks/usePlayer.js'
@@ -36,7 +36,7 @@ export default function App() {
           onError={setPlaybackError}
         />
         <Library
-          songGroups={songGroups}
+          songs={songs}
           filter={filter}
           favorites={favorites}
           playingSong={playingSong}

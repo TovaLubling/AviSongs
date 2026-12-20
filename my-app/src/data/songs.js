@@ -1,9 +1,9 @@
 import trampLyrics from './lyrics/tramp.js'
-import groupBySinger from './groupBySinger.js'
+import mixSongs from './mixSongs.js'
 import { findAudio, findCover, findSheet, findVideo } from './songFiles.js'
 
 // להוספת שיר: שמים את הקובץ בתיקייה songs ומוסיפים כאן שורה.
-// השיר נכנס לבד לקבוצה של הזמר שלו (ראו groupBySinger.js).
+// סדר השירים באתר נקבע בקובץ mixSongs.js.
 // color הוא אחד הצבעים שב-styles/colors.css, ו-alias הוא שם נוסף לחיפוש.
 const songList = [
   { id: 'no-shtus', title: 'אברהם פריד - בלי שטות', alias: 'No Shtus', file: 'noShtus.mp3', color: 'peach', videoName: 'No-Shtus-_-Avraham-Fried' },
@@ -154,15 +154,12 @@ const songList = [
   { id: 'yedid-nefesh', title: 'ביני לנדאו - ידיד נפש', file: 'yedid-nefesh.mp3', color: 'lilac' },
 ]
 
-export const songGroups = groupBySinger(songList.map((song) => ({
+const songs = mixSongs(songList.map((song) => ({
   ...song,
   audio: findAudio(song.file),
   cover: findCover(song.id),
   video: findVideo(song.id) ?? findVideo(song.videoName),
   sheet: findSheet(song.id),
 })))
-
-// הסדר כאן הוא גם סדר הניגון: שיר אחרי שיר בתוך אותה קבוצה.
-const songs = songGroups.flatMap((group) => group.songs)
 
 export default songs
