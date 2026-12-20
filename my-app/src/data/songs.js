@@ -70,6 +70,10 @@ const songList = [
   { id: 'lchaim', title: 'שמחה ליינר - לחיים', alias: 'Lchaim', file: 'lchaim.mp3', color: 'peach' },
   { id: 'ten-li-siman', title: 'שמחה ליינר - תן לי סימן', alias: 'Ten Li Siman', file: 'ten-li-siman.mp3', color: 'blue' },
   { id: 'hevel-pihem', title: 'קינדרלעך - הבל פיהם', alias: 'Hevel Pihem Kinderlach', file: 'hevel-pihem.mp3', color: 'mint' },
+  { id: 'maase-katan', title: 'ארי גולד - מעשה קטן', file: 'maase-katan.mp3', color: 'lilac' },
+  { id: 'shma-bni', title: 'שראל סופר - שמע בני', file: 'shma-bni.mp3', color: 'lemon' },
+  { id: 'ana-bekoach', title: 'אלון מורדו - אנא בכוח', file: 'ana-bekoach.mp3', color: 'rose' },
+  { id: 'yochanan-dance', title: 'יוחנן אורי - ריקוד ראשון', file: 'yochanan-dance.mp3', color: 'aqua' },
 ]
 
 const songs = songList.map((song) => ({
