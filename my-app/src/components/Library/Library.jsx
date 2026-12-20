@@ -5,6 +5,7 @@ import './Library.css'
 
 export default function Library({ songs, filter, favorites, playingSong, playbackError, audioEvents, onToggleSong, onToggleFavorite, onOpenDetails }) {
   const { filteredSongs, favoritesOnly, setFavoritesOnly, setSearch } = filter
+  const favoriteCount = songs.filter((song) => favorites.has(song.id)).length
   const visibleSongIds = new Set(filteredSongs.map((song) => song.id))
   const isEmpty = filteredSongs.length === 0
 
@@ -14,7 +15,7 @@ export default function Library({ songs, filter, favorites, playingSong, playbac
         <h2 id="songs-title">כל השירים</h2>
         <LibraryFilters
           songCount={songs.length}
-          favoriteCount={favorites.size}
+          favoriteCount={favoriteCount}
           favoritesOnly={favoritesOnly}
           onChange={setFavoritesOnly}
         />
@@ -41,7 +42,7 @@ export default function Library({ songs, filter, favorites, playingSong, playbac
 
       {isEmpty && (
         <EmptyLibrary
-          hasNoFavorites={favoritesOnly && favorites.size === 0}
+          hasNoFavorites={favoritesOnly && favoriteCount === 0}
           onShowAll={() => setFavoritesOnly(false)}
           onClearSearch={() => setSearch('')}
         />
