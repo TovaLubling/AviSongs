@@ -121,6 +121,12 @@
   font-weight: 600;
 }
 
+.card-actions .background-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .card-actions button:hover {
   color: var(--accent-light);
   text-decoration: underline;
@@ -180,4 +186,11 @@
 
 .song-card :focus-visible {
   outline-color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .card-actions {
+    justify-content: space-between;
+    gap: 4px;
+  }
 }

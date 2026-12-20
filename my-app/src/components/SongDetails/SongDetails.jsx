@@ -3,6 +3,7 @@ import splitTitle from '../../utils/splitTitle.js'
 import { CloseIcon } from '../icons/Icons.jsx'
 import Lyrics from './Lyrics.jsx'
 import SheetMusic from './SheetMusic.jsx'
+import SongBackground from './SongBackground.jsx'
 import './SongDetails.css'
 
 export default function SongDetails({ song, section, onClose, onChangeSection }) {
@@ -35,12 +36,17 @@ export default function SongDetails({ song, section, onClose, onChangeSection })
           <button type="button" role="tab" aria-selected={section === 'lyrics'} onClick={() => onChangeSection('lyrics')}>
             מילים
           </button>
+          <button type="button" role="tab" aria-selected={section === 'background'} onClick={() => onChangeSection('background')}>
+            רקע
+          </button>
           <button type="button" role="tab" aria-selected={section === 'sheet'} onClick={() => onChangeSection('sheet')}>
             תווים
           </button>
         </div>
         <div className="detail-content" role="tabpanel" tabIndex={0}>
-          {section === 'lyrics' ? <Lyrics song={song} /> : <SheetMusic song={song} />}
+          {section === 'lyrics' && <Lyrics song={song} />}
+          {section === 'background' && <SongBackground song={song} />}
+          {section === 'sheet' && <SheetMusic song={song} />}
         </div>
       </section>
     </div>

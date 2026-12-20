@@ -1,5 +1,5 @@
 import splitTitle from '../../utils/splitTitle.js'
-import { HeartIcon, PlayPauseIcon } from '../icons/Icons.jsx'
+import { HeartIcon, PictureIcon, PlayPauseIcon } from '../icons/Icons.jsx'
 import './SongCard.css'
 
 export default function SongCard({ song, hidden, playing, favorite, audioEvents, onToggle, onToggleFavorite, onOpenDetails }) {
@@ -36,6 +36,7 @@ export default function SongCard({ song, hidden, playing, favorite, audioEvents,
         </button>
         <div className="card-actions">
           <button type="button" onClick={() => onOpenDetails(song, 'lyrics')}>מילים</button>
+          <button className="background-button" type="button" onClick={() => onOpenDetails(song, 'background')}><PictureIcon />רקע</button>
           <button type="button" onClick={() => onOpenDetails(song, 'sheet')}>תווים</button>
         </div>
       </div>

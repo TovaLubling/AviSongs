@@ -1,0 +1,52 @@
+.song-background {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  border-radius: 12px;
+  background: radial-gradient(circle at 30% 20%, var(--tile), var(--ink) 130%);
+}
+
+.song-background:fullscreen {
+  border-radius: 0;
+}
+
+.background-blur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(28px) brightness(0.6);
+  object-fit: cover;
+  transform: scale(1.15);
+}
+
+.song-background video,
+.background-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.song-background strong {
+  padding: 24px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 9vw, 5rem);
+  line-height: 1;
+  text-align: center;
+}
+
+.background-fullscreen {
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 22px;
+  color: var(--ink);
+  background: var(--tile);
+  font-weight: 700;
+}
