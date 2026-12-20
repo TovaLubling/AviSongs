@@ -7,7 +7,7 @@ export default function useSongFilter(songs, favorites) {
   const filteredSongs = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase()
     return songs.filter((song) => {
-      const matchesSearch = `${song.title} ${song.alias ?? ''}`.toLowerCase().includes(normalizedSearch)
+      const matchesSearch = `${song.title} ${song.alias ?? ''} ${song.group}`.toLowerCase().includes(normalizedSearch)
       return matchesSearch && (!favoritesOnly || favorites.has(song.id))
     })
   }, [songs, favorites, favoritesOnly, search])
