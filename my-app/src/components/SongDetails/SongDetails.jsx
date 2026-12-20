@@ -3,11 +3,11 @@ import yochananUriLogo from '../../assets/yochanan-uri-logo.png'
 import splitTitle from '../../utils/splitTitle.js'
 import { CloseIcon } from '../icons/Icons.jsx'
 import Lyrics from './Lyrics.jsx'
+import MovieTab from './MovieTab.jsx'
 import SheetMusic from './SheetMusic.jsx'
-import SongBackground from './SongBackground.jsx'
 import './SongDetails.css'
 
-export default function SongDetails({ song, section, onClose, onChangeSection }) {
+export default function SongDetails({ song, section, playing, audioRefs, onToggle, onError, onClose, onChangeSection }) {
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key === 'Escape') onClose()
@@ -37,7 +37,7 @@ export default function SongDetails({ song, section, onClose, onChangeSection })
           <button type="button" role="tab" aria-selected={section === 'lyrics'} onClick={() => onChangeSection('lyrics')}>
             מילים
           </button>
-          <button type="button" role="tab" aria-label="רקע" aria-selected={section === 'background'} onClick={() => onChangeSection('background')}>
+          <button type="button" role="tab" aria-label="סרט" aria-selected={section === 'movie'} onClick={() => onChangeSection('movie')}>
             <img src={yochananUriLogo} alt="" width="460" height="434" />
           </button>
           <button type="button" role="tab" aria-selected={section === 'sheet'} onClick={() => onChangeSection('sheet')}>
@@ -46,7 +46,9 @@ export default function SongDetails({ song, section, onClose, onChangeSection })
         </div>
         <div className="detail-content" role="tabpanel" tabIndex={0}>
           {section === 'lyrics' && <Lyrics song={song} />}
-          {section === 'background' && <SongBackground song={song} />}
+          {section === 'movie' && (
+            <MovieTab song={song} playing={playing} audioRefs={audioRefs} onToggle={onToggle} onError={onError} />
+          )}
           {section === 'sheet' && <SheetMusic song={song} />}
         </div>
       </section>

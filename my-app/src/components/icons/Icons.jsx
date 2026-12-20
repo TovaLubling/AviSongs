@@ -14,14 +14,6 @@ export function CloseIcon() {
   return <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12" /></svg>
 }
 
-export function HeartIcon() {
-  return (
-    <svg className="icon heart" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 20.5 4.2 13a5.3 5.3 0 0 1 7.5-7.5l.3.3.3-.3a5.3 5.3 0 0 1 7.5 7.5Z" />
-    </svg>
-  )
-}
-
 export function ShuffleIcon() {
   return (
     <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">

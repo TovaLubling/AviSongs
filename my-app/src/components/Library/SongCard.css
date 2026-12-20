@@ -80,31 +80,6 @@
   line-height: 1.35;
 }
 
-.favorite-button {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  margin: -6px 0 0 -8px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  color: var(--muted);
-  background: none;
-}
-
-.favorite-button:hover {
-  color: var(--text);
-  background: var(--panel);
-}
-
-.favorite-button[aria-pressed='true'] {
-  color: var(--accent-light);
-}
-
-.favorite-button[aria-pressed='true'] .heart {
-  fill: currentColor;
-}
-
 .card-actions {
   display: flex;
   align-items: center;
@@ -180,22 +155,13 @@
 
 .song-card .card-title h3,
 .song-card .card-title p,
-.song-card .card-actions button,
-.song-card .favorite-button {
+.song-card .card-actions button {
   color: var(--ink);
 }
 
 .song-card .card-title p,
 .song-card .card-actions button {
   font-weight: 700;
-}
-
-.song-card .favorite-button:hover {
-  background: rgb(255 255 255 / 45%);
-}
-
-.song-card .favorite-button[aria-pressed='true'] {
-  color: #c4003f;
 }
 
 .song-card :focus-visible {

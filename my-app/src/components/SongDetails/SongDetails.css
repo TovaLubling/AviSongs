@@ -101,6 +101,16 @@
   white-space: pre-line;
 }
 
+.song-verse,
+.song-verse blockquote {
+  margin: 0;
+}
+
+.song-verse figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
 .detail-empty {
   display: grid;
   justify-items: center;

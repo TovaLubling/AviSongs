@@ -1,16 +1,14 @@
 import { useMemo, useState } from 'react'
 
-export default function useSongFilter(songs, favorites) {
+export default function useSongFilter(songs) {
   const [search, setSearch] = useState('')
-  const [favoritesOnly, setFavoritesOnly] = useState(false)
 
   const filteredSongs = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase()
-    return songs.filter((song) => {
-      const matchesSearch = `${song.title} ${song.alias ?? ''} ${song.group}`.toLowerCase().includes(normalizedSearch)
-      return matchesSearch && (!favoritesOnly || favorites.has(song.id))
-    })
-  }, [songs, favorites, favoritesOnly, search])
+    return songs.filter((song) => (
+      `${song.title} ${song.alias ?? ''} ${song.group}`.toLowerCase().includes(normalizedSearch)
+    ))
+  }, [songs, search])
 
-  return { search, setSearch, favoritesOnly, setFavoritesOnly, filteredSongs }
+  return { search, setSearch, filteredSongs }
 }

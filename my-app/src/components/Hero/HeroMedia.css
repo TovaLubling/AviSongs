@@ -29,6 +29,11 @@
   background: #000;
 }
 
+.hero-drawn {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
 .hero-art .sleeve-title {
   font-size: 7.5rem;
 }

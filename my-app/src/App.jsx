@@ -7,19 +7,23 @@ import PlayerBar from './components/PlayerBar/PlayerBar.jsx'
 import SongDetails from './components/SongDetails/SongDetails.jsx'
 import songs from './data/songs.js'
 import useCoverColors from './hooks/useCoverColors.js'
-import useFavorites from './hooks/useFavorites.js'
 import usePlayer from './hooks/usePlayer.js'
 import useSongFilter from './hooks/useSongFilter.js'
 
 export default function App() {
-  const { favorites, toggleFavorite } = useFavorites()
-  const filter = useSongFilter(songs, favorites)
+  const filter = useSongFilter(songs)
   const {
     audioRefs, audioEvents, currentSong, playingSong, playbackError, setPlaybackError,
     toggleSong, skipSong, seekCurrentSong, playRandomSong,
   } = usePlayer(songs)
   const coverColors = useCoverColors(currentSong?.cover)
   const [details, setDetails] = useState(null)
+
+  function openDetails(song, section) {
+    setDetails({ song, section })
+    // לחיצה על הסמל פותחת את הסרט וגם מתחילה לנגן.
+    if (section === 'movie' && playingSong?.id !== song.id) toggleSong(song)
+  }
 
   return (
     <div className={currentSong ? 'site has-player' : 'site'} dir="rtl" style={coverColors}>
@@ -38,13 +42,13 @@ export default function App() {
         <Library
           songs={songs}
           filter={filter}
-          favorites={favorites}
           playingSong={playingSong}
           playbackError={playbackError}
+          audioRefs={audioRefs}
           audioEvents={audioEvents}
           onToggleSong={toggleSong}
-          onToggleFavorite={toggleFavorite}
-          onOpenDetails={(song, section) => setDetails({ song, section })}
+          onOpenDetails={openDetails}
+          onError={setPlaybackError}
         />
       </main>
 
@@ -66,6 +70,10 @@ export default function App() {
         <SongDetails
           song={details.song}
           section={details.section}
+          playing={playingSong?.id === details.song.id}
+          audioRefs={audioRefs}
+          onToggle={() => toggleSong(details.song)}
+          onError={setPlaybackError}
           onClose={() => setDetails(null)}
           onChangeSection={(section) => setDetails({ ...details, section })}
         />

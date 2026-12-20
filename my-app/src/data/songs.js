@@ -1,6 +1,7 @@
 import trampLyrics from './lyrics/tramp.js'
 import mixSongs from './mixSongs.js'
 import separateColors from './separateColors.js'
+import verses from './verses.js'
 import { findAudio, findCover, findSheet, findVideo } from './songFiles.js'
 
 // להוספת שיר: שמים את הקובץ בתיקייה songs ומוסיפים כאן שורה.
@@ -102,6 +103,7 @@ const songs = separateColors(mixSongs(songList.map((song) => ({
   cover: findCover(song.id),
   video: findVideo(song.id) ?? findVideo(song.videoName),
   sheet: findSheet(song.id),
+  verse: verses[song.id],
 }))))
 
 export default songs

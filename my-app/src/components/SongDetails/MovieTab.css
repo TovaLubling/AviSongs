@@ -1,4 +1,4 @@
-.song-background {
+.movie-screen {
   position: relative;
   display: grid;
   overflow: hidden;
@@ -8,11 +8,11 @@
   background: radial-gradient(circle at 30% 20%, var(--tile), var(--ink) 130%);
 }
 
-.song-background:fullscreen {
+.movie-screen:fullscreen {
   border-radius: 0;
 }
 
-.background-blur {
+.movie-blur {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -22,8 +22,7 @@
   transform: scale(1.15);
 }
 
-.song-background video,
-.background-picture {
+.movie-picture {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -31,7 +30,7 @@
   object-fit: contain;
 }
 
-.song-background strong {
+.movie-screen strong {
   padding: 24px;
   color: var(--ink);
   font-family: var(--display);
@@ -40,9 +39,17 @@
   text-align: center;
 }
 
-.background-fullscreen {
-  min-height: 44px;
+.movie-buttons {
+  display: flex;
+  gap: 12px;
   margin-top: 16px;
+}
+
+.movie-buttons button {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
   padding: 8px 20px;
   border: 0;
   border-radius: 22px;

@@ -1,9 +1,10 @@
 import yochananUriLogo from '../../assets/yochanan-uri-logo.png'
 import splitTitle from '../../utils/splitTitle.js'
-import { HeartIcon, PlayPauseIcon } from '../icons/Icons.jsx'
+import { PlayPauseIcon } from '../icons/Icons.jsx'
+import SongMovie from '../SongMovie/SongMovie.jsx'
 import './SongCard.css'
 
-export default function SongCard({ song, hidden, playing, favorite, audioEvents, onToggle, onToggleFavorite, onOpenDetails }) {
+export default function SongCard({ song, hidden, playing, audioRefs, audioEvents, onToggle, onOpenDetails, onError }) {
   const { artist, name } = splitTitle(song.title)
 
   return (
@@ -12,6 +13,7 @@ export default function SongCard({ song, hidden, playing, favorite, audioEvents,
         {song.cover
           ? <img className="sleeve-cover" src={song.cover} alt="" loading="lazy" />
           : <span className="sleeve-title" aria-hidden="true">{name}</span>}
+        {playing && <SongMovie song={song} audioRefs={audioRefs} onError={onError} />}
         <button
           className="play-button"
           type="button"
@@ -26,18 +28,9 @@ export default function SongCard({ song, hidden, playing, favorite, audioEvents,
           <h3 dir="auto">{name}</h3>
           {artist && <p>{artist}</p>}
         </div>
-        <button
-          className="favorite-button"
-          type="button"
-          onClick={() => onToggleFavorite(song.id)}
-          aria-label={`מועדפים: ${song.title}`}
-          aria-pressed={favorite}
-        >
-          <HeartIcon />
-        </button>
         <div className="card-actions">
           <button type="button" onClick={() => onOpenDetails(song, 'lyrics')}>מילים</button>
-          <button className="logo-button" type="button" onClick={() => onOpenDetails(song, 'background')} aria-label={`רקע: ${song.title}`}>
+          <button className="logo-button" type="button" onClick={() => onOpenDetails(song, 'movie')} aria-label={`סרט: ${song.title}`}>
             <img src={yochananUriLogo} alt="" width="460" height="434" />
           </button>
           <button type="button" onClick={() => onOpenDetails(song, 'sheet')}>תווים</button>

@@ -1,0 +1,16 @@
+.song-movie {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+}
+
+.song-movie video,
+.drawn-movie {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.song-movie video {
+  object-fit: contain;
+}
