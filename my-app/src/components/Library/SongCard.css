@@ -107,6 +107,7 @@
 
 .card-actions {
   display: flex;
+  align-items: center;
   grid-column: 1 / -1;
   gap: 18px;
 }
@@ -121,10 +122,23 @@
   font-weight: 600;
 }
 
-.card-actions .background-button {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+.card-actions .logo-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+}
+
+.logo-button:hover img {
+  transform: scale(1.15);
+}
+
+/* הסמל בצבע כהה, כדי שייראה על כל צבע של כרטיס. */
+.logo-button img {
+  width: 30px;
+  height: auto;
+  filter: brightness(0);
 }
 
 .card-actions button:hover {

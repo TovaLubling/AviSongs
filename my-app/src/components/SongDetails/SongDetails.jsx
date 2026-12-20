@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import yochananUriLogo from '../../assets/yochanan-uri-logo.png'
 import splitTitle from '../../utils/splitTitle.js'
 import { CloseIcon } from '../icons/Icons.jsx'
 import Lyrics from './Lyrics.jsx'
@@ -36,8 +37,8 @@ export default function SongDetails({ song, section, onClose, onChangeSection })
           <button type="button" role="tab" aria-selected={section === 'lyrics'} onClick={() => onChangeSection('lyrics')}>
             מילים
           </button>
-          <button type="button" role="tab" aria-selected={section === 'background'} onClick={() => onChangeSection('background')}>
-            רקע
+          <button type="button" role="tab" aria-label="רקע" aria-selected={section === 'background'} onClick={() => onChangeSection('background')}>
+            <img src={yochananUriLogo} alt="" width="460" height="434" />
           </button>
           <button type="button" role="tab" aria-selected={section === 'sheet'} onClick={() => onChangeSection('sheet')}>
             תווים

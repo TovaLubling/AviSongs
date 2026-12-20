@@ -10,16 +10,6 @@ export function MusicNoteIcon() {
   )
 }
 
-export function PictureIcon() {
-  return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <circle cx="8.5" cy="9.5" r="1.5" />
-      <path d="m4 18 5.5-5 3.5 3 3-3 5 5" />
-    </svg>
-  )
-}
-
 export function CloseIcon() {
   return <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12" /></svg>
 }
